@@ -1,6 +1,12 @@
-# bayescraft
+<p align="center">
+  <img src="assets/logo.png" alt="bayescraft logo" width="360">
+</p>
 
-**An sklearn-style API over the modern Bayesian workflow.**
+<h1 align="center">bayescraft</h1>
+
+<p align="center">
+  <strong>An sklearn-style API over the modern Bayesian workflow.</strong>
+</p>
 
 `bayescraft` wraps [PyMC](https://www.pymc.io) (and, for the discrete-graph family,
 [pgmpy](https://pgmpy.org)) behind [scikit-learn](https://scikit-learn.org)'s estimator
