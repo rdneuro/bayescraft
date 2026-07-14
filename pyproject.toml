@@ -1,0 +1,100 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bayescraft"
+version = "0.1.0"
+description = "An sklearn-style API over the modern Bayesian workflow (PyMC + pgmpy)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rodrigo Debona" }]
+keywords = [
+    "bayesian",
+    "pymc",
+    "arviz",
+    "scikit-learn",
+    "probabilistic-programming",
+    "mcmc",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+
+# Core dependencies: the continuous family's engine and the sklearn surface.
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "pymc>=5.15",
+    "arviz>=0.18",
+]
+
+[project.optional-dependencies]
+# Faster / GPU-capable inference backends (selected via backend=...).
+backends = ["nutpie>=0.13", "numpyro>=0.15", "blackjax>=1.2"]
+# Model-family extras (installed as needed).
+trees = ["pymc-bart>=0.5"]
+networks = ["pgmpy>=1.0", "pandas>=2.0"]
+priors = ["preliz>=0.10"]
+selection = ["kulprit>=0.1"]
+amortized = ["sbi>=0.23"]
+# Everything usable at once.
+all = [
+    "bayescraft[backends,trees,networks,priors,selection,amortized]",
+]
+# Development / CI.
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+    "mypy>=1.8",
+]
+docs = ["sphinx>=6.0", "sphinx-rtd-theme>=1.3", "myst-parser>=2.0"]
+
+[project.urls]
+Homepage = "https://github.com/rdneuro/bayescraft"
+Repository = "https://github.com/rdneuro/bayescraft"
+"Bug Tracker" = "https://github.com/rdneuro/bayescraft/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+zip-safe = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["bayescraft*"]
+
+[tool.setuptools.package-data]
+bayescraft = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B"]
+ignore = ["N803", "N806"]  # allow uppercase X / y and matrix-style locals (statistics convention)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["*/tests/*"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_configs = true
+ignore_missing_imports = true
